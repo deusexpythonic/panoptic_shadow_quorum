@@ -1,0 +1,23 @@
+[package]
+name = "panoptic_shadow_quorum"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+# La cryptographie asymétrique pure (Courbe d'Edwards)
+ed25519-dalek = { version = "2.1", features = ["rand_core"] }
+curve25519-dalek = "4.1"
+
+# Le hachage aveugle
+sha2 = "0.10"
+
+# L'entropie déterministe
+rand_core = { version = "0.6", features = ["getrandom"] }
+
+[profile.release]
+opt-level = 'z' # Optimization pour la taille (minimal surface)
+lto = true      # Link-Time Optimization pour un binaire monolithique
+codegen = 1     # Pas de parallèlisme, compilation brutale
+panic = 'abort' # Aucu stacktrace. Si l'outil échoue, il meurt en silence
+strip = true    # Suppression de tous les symboles de débogage
