@@ -44,11 +44,11 @@ pub fn reconstruct_secret(shards: &[Shard]) -> Scalar {
         let mut num = Scalar::ONE;
         let mut den = Scalar::ONE;
 
-        for j in 0..shards.len() {
+        for (j, shard_j) in shards.iter().enumerate() {
             if i == j {
                 continue;
             }
-            let x_j = Scalar::from(shards[j].index as u64);
+            let x_j = Scalar::from(shard_j.index as u64);
 
             // Formule originelle stricte pour x=0
             num *= Scalar::ZERO - x_j;
@@ -58,7 +58,7 @@ pub fn reconstruct_secret(shards: &[Shard]) -> Scalar {
         // Isolation absolue des opération pour la courbe elliptique
         let l_i = num * den.invert();
         let term = shards[i].value * l_i;
-        secret = secret + term; // Addition explicite sans +=
+        secret += term; // Addition explicite sans +=
     }
 
     secret

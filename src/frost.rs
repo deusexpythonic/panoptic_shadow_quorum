@@ -57,7 +57,7 @@ pub fn generate_signature_share(
 
     // Hachage simplifé ds engagements
     for c in commitments {
-        hasher.update(&[c.index]);
+        hasher.update([c.index]);
     }
 
     let c_hash_bytes = hasher.finalize();
@@ -105,8 +105,8 @@ pub fn aggregate_signature(
     // 2. Agrégation géométrique des engagements (Le point R golobal)
     // On additionne rigoureusement les points sur la courbe elliptique
     let mut r_sum = commitments[0].r_point;
-    for i in 1..commitments.len() {
-        r_sum = r_sum + commitments[i].r_point;
+    for commitment in commitments.iter().skip(1) {
+        r_sum += commitment.r_point;
     }
 
     // 3. Fusion en une signature absolue (64 octects)

@@ -16,6 +16,9 @@ sha2 = "0.10"
 # L'entropie déterministe
 rand_core = { version = "0.6", features = ["getrandom"] }
 
+# Zéro dépendance réseau, résolution locale immédiate
+panoptic_abi = { path = "../panoptic_abi" }
+
 [profile.release]
 opt-level = 'z' # Optimization pour la taille (minimal surface)
 lto = true      # Link-Time Optimization pour un binaire monolithique
